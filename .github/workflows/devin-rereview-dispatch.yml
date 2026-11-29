@@ -1,0 +1,16 @@
+name: devin-rereview-dispatch
+
+on:
+  pull_request_target:
+    types: [labeled]
+
+permissions: {}
+
+jobs:
+  dispatch:
+    uses: takak2166/agent/.github/workflows/review-bot-rereview.yml@24cec07b8db3d406fef16902b8bed76a04ff2882
+    with:
+      bot: devin
+    secrets:
+      webhook_url: ${{ secrets.DEVIN_REVIEW_WEBHOOK_URL }}
+      webhook_secret: ${{ secrets.DEVIN_REVIEW_WEBHOOK_SECRET }}
