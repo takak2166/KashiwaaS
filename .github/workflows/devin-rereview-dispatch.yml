@@ -1,0 +1,22 @@
+name: devin-rereview-dispatch
+
+on:
+  pull_request_target:
+    types: [labeled]
+
+permissions: {}
+
+
+jobs:
+  dispatch:
+    # Skipped without failing the workflow when label or sender does not match (callee enforces the same gates).
+    if: >-
+      github.event.label.name == 'devin:re-review' &&
+      github.event.sender.login == 'takak2166'
+    permissions: {}
+    uses: takak2166/agent/.github/workflows/review-bot-rereview.yml@285e5d4704b181a5bdaa76c6cec8696b8fbcbab7
+    with:
+      bot: devin
+    secrets:
+      webhook_url: ${{ secrets.DEVIN_REREVIEW_WEBHOOK_URL }}
+      webhook_secret: ${{ secrets.DEVIN_REREVIEW_WEBHOOK_SECRET }}
